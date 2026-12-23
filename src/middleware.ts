@@ -1,15 +1,15 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
+import { isEmailLinkPath, SIGN_IN_PATHS } from "@/lib/public-paths";
 
 export function middleware(request: NextRequest) {
   const token = request.cookies.get("accessToken")?.value;
   const { pathname } = request.nextUrl;
 
-  // Define public paths that don't require authentication
-  const publicPaths = ["/login", "/signup"];
+  if (isEmailLinkPath(pathname)) return NextResponse.next();
 
   // Check if the current path is a public path
-  const isPublicPath = publicPaths.some((path) => pathname.startsWith(path));
+  const isPublicPath = SIGN_IN_PATHS.some((path) => pathname.startsWith(path));
 
   // If there is no token and the path is not public, redirect to login
   if (!token && !isPublicPath) {

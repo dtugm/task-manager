@@ -1,5 +1,6 @@
 "use client";
 
+import { isAuthPath } from "@/lib/public-paths";
 import { useEffect, useRef } from "react";
 import { useRouter, usePathname } from "next/navigation";
 import {
@@ -19,7 +20,7 @@ export function TokenRefreshProvider({
 
   useEffect(() => {
     // Don't run on login page
-    if (pathname === "/login" || pathname === "/signup") {
+    if (isAuthPath(pathname)) {
       return;
     }
 

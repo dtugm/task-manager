@@ -6,6 +6,11 @@ export interface User {
   role?: string;
   organizationId?: string;
   phoneNumber?: string;
+  emailVerified?: boolean;
+  /** Member lists only: null when the address is not verified yet. */
+  emailVerifiedAt?: string | null;
+  /** New address that still has to be confirmed. */
+  pendingEmail?: string;
   // Add other user fields as needed based on API response
 }
 

@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useTheme } from "next-themes";
+import { VerifyEmailNotice } from "@/components/auth/VerifyEmailNotice";
 import { Button } from "@/components/ui/button";
 import { LogOut, Clock, ShieldAlert } from "lucide-react";
 
@@ -131,6 +132,8 @@ export default function WaitingApprovalPage() {
                 gain access to the dashboard once approved.
               </p>
             </div>
+
+            <VerifyEmailNotice />
 
             <Button
               onClick={handleLogout}
