@@ -20,10 +20,6 @@ async function fetcher<T>(url: string, options: RequestInit = {}): Promise<T> {
     ...(options.headers as Record<string, string>),
   };
 
-  if (process.env.NEXT_PUBLIC_REGISTER_APIKEY) {
-    headers["X-API-Key"] = process.env.NEXT_PUBLIC_REGISTER_APIKEY;
-  }
-
   const response = await fetch(`${BASE_URL}${url}`, {
     ...options,
     headers,
