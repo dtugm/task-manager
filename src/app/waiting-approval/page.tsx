@@ -2,12 +2,14 @@
 
 import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
+import { useTheme } from "next-themes";
 import { Button } from "@/components/ui/button";
 import { LogOut, Clock, ShieldAlert } from "lucide-react";
 
 export default function WaitingApprovalPage() {
   const router = useRouter();
-  const [isDark, setIsDark] = useState(false);
+  const { resolvedTheme } = useTheme();
+  const isDark = resolvedTheme === "dark";
 
   // Use the same particle/blob background as login for consistency
   const [particles, setParticles] = useState<number[]>([]);
