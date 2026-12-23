@@ -91,6 +91,11 @@ export function OrganizationUsersList({
                       <span className="text-xs text-muted-foreground">
                         {member.user.email}
                       </span>
+                      {member.user.emailVerifiedAt === null && (
+                        <span className="text-xs text-amber-600 dark:text-amber-400">
+                          Email not verified
+                        </span>
+                      )}
                     </div>
                   </div>
                 </TableCell>

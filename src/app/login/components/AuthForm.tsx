@@ -1,5 +1,6 @@
 "use client";
 
+import Link from "next/link";
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
 import { Input } from "@/components/ui/input";
@@ -195,6 +196,16 @@ export function AuthForm({
                 )}
               </Button>
             </div>
+            {isLogin && (
+              <div className="text-right">
+                <Link
+                  href="/forgot-password"
+                  className="text-sm text-indigo-500 hover:text-indigo-600 hover:underline"
+                >
+                  Forgot password?
+                </Link>
+              </div>
+            )}
           </div>
         </div>
 

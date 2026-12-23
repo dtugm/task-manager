@@ -126,7 +126,8 @@ export default function SettingsPage() {
       fullName,
       username,
       email,
-      phoneNumber,
+      // The API refuses an empty number
+      phoneNumber: phoneNumber || undefined,
     };
 
     // Only add password if it's not empty
@@ -137,8 +138,15 @@ export default function SettingsPage() {
     try {
       const response = await authApi.updateUser(token, user.id, updateData);
       if (response.success) {
+        const { pendingEmail } = response.data;
         setUser(response.data);
-        setMessage({ type: "success", text: "Profile updated successfully!" });
+        setEmail(response.data.email);
+        setMessage({
+          type: "success",
+          text: pendingEmail
+            ? `Profile updated. Open the link we sent to ${pendingEmail} to start using that address.`
+            : "Profile updated successfully!",
+        });
         setPassword(""); // Clear password field
       } else {
         setMessage({

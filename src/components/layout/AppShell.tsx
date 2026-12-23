@@ -4,12 +4,11 @@ import { usePathname } from "next/navigation";
 import { Sidebar } from "./Sidebar";
 import { Header } from "./Header";
 import { RoleGuard } from "@/components/auth/RoleGuard";
+import { isAuthPath } from "@/lib/public-paths";
 
 export function AppShell({ children }: { children: React.ReactNode }) {
   const pathname = usePathname();
-  const isAuthPage = pathname === "/login" || pathname === "/signup";
-
-  if (isAuthPage) {
+  if (isAuthPath(pathname)) {
     return <main className="h-screen w-full bg-background">{children}</main>;
   }
 

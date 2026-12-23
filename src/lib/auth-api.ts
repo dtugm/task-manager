@@ -52,6 +52,30 @@ export const authApi = {
     });
   },
 
+  verifyEmail: (token: string) =>
+    fetcher<ApiResponse<{ message: string }>>("/auth/verify-email", {
+      method: "POST",
+      body: JSON.stringify({ token }),
+    }),
+
+  resendVerification: (accessToken: string) =>
+    fetcher<ApiResponse<{ message: string }>>("/auth/resend-verification", {
+      method: "POST",
+      headers: { Authorization: `Bearer ${accessToken}` },
+    }),
+
+  forgotPassword: (email: string) =>
+    fetcher<ApiResponse<{ message: string }>>("/auth/forgot-password", {
+      method: "POST",
+      body: JSON.stringify({ email }),
+    }),
+
+  resetPassword: (token: string, password: string) =>
+    fetcher<ApiResponse<{ message: string }>>("/auth/reset-password", {
+      method: "POST",
+      body: JSON.stringify({ token, password }),
+    }),
+
   getMe: async (token: string): Promise<ApiResponse<UserContext>> => {
     return fetcher<ApiResponse<UserContext>>("/users/me", {
       method: "GET",
