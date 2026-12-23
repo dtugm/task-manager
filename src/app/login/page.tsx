@@ -3,7 +3,6 @@
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { authApi } from "@/lib/auth-api";
-import { organizationApi } from "@/lib/organization-api";
 import { setTokens } from "@/lib/token-utils";
 
 import { BackgroundEffects } from "./components/BackgroundEffects";
@@ -91,37 +90,15 @@ export default function LoginPage() {
         });
 
         if (response.success) {
-          try {
-            const userData = response.data.user as any;
-            const newUserId = userData.user?.id || userData.id;
-
-            if (newUserId) {
-              await organizationApi.addOrganizationUser("", organizationId, {
-                userId: newUserId,
-                role: "Unassigned",
-              });
-            }
-
-            // Store tokens using utility function
-            setTokens(
-              response.data.accessToken,
-              response.data.refreshToken,
-              response.data.expiresIn || 43200
-            );
-            localStorage.setItem("user_data", JSON.stringify(userData));
-            localStorage.setItem("user_role", "Unassigned");
-
-            router.push("/waiting-approval");
-            return;
-          } catch (orgError) {
-            console.error(
-              "Failed to add user to organization automatically",
-              orgError
-            );
-            setError(
-              "Account created but failed to join organization. Please contact admin."
-            );
-          }
+          // The backend adds new accounts to the organization as Unassigned
+          setTokens(
+            response.data.accessToken,
+            response.data.refreshToken,
+            response.data.expiresIn || 43200
+          );
+          localStorage.setItem("user_data", JSON.stringify(response.data.user));
+          localStorage.setItem("user_role", "Unassigned");
+          router.push("/waiting-approval");
         } else {
           setError(response.error?.message || "Signup failed");
         }
